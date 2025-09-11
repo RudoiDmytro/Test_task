@@ -2,7 +2,7 @@
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { ReactNode, useState } from 'react';
+import { ReactNode, Suspense, useState } from 'react';
 import { Toaster } from 'sonner';
 import { AuthProvider } from '@/context/AuthContext';
 
@@ -20,7 +20,9 @@ export default function Providers({ children }: { children: ReactNode }) {
     return (
         <QueryClientProvider client={client}>
             <AuthProvider>
-                {children}
+                <Suspense fallback={null}>
+                    {children}
+                </Suspense>
                 <Toaster theme='light' position='bottom-center' richColors />
                 <ReactQueryDevtools initialIsOpen={false} />
             </AuthProvider>

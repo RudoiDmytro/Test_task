@@ -12,6 +12,7 @@ export default function Navbar() {
 
     const handleLogout = () => {
         logout();
+        router.refresh()
         router.push(DASHBOARD_PAGES.HOME);
     };
 

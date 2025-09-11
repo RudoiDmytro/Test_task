@@ -25,7 +25,14 @@ const createRecipeSchema = z.object({
     cuisine: z.string().optional(),
     ingredients: z.string().min(3, 'Please list at least one ingredient.'),
     cookingInstructions: z.string().min(10, 'Instructions must be at least 10 characters.'),
-    image: z.instanceof(FileList).optional()
+    image: z
+        .any()
+        .optional()
+        .refine((files: FileList | undefined) => !files || files.length <= 1, 'Only one image is allowed.')
+        .refine(
+            (files: FileList | undefined) => !files || files.length === 0 || files?.[0]?.size <= MAX_FILE_SIZE,
+            `Max file size is 5MB.`
+        ),
 });
 
 type CreateRecipeFormValues = z.infer<typeof createRecipeSchema>;
@@ -61,7 +68,7 @@ export default function CreateRecipePage() {
                 .map(item => item.trim())
                 .filter(Boolean);
             ingredientsArray.forEach(ingredient => {
-                formData.append('ingredients[]', ingredient);
+                formData.append('ingredients[]', ingredient); 
             });
 
             if (values.image && values.image.length > 0) {

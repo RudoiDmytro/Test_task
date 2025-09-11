@@ -42,7 +42,7 @@ export default function AuthPage() {
 	const { login } = useAuthContext();
 
 	const [isLoginFrom, setIsLoginForm] = useState(true);
-	const { push } = useRouter();
+	const { push, refresh } = useRouter();
 
 	const form = useForm<IAuthForm>({
 		resolver: zodResolver(isLoginFrom ? loginSchema : registerSchema),
@@ -64,6 +64,7 @@ export default function AuthPage() {
 			}
 
 			form.reset();
+			refresh();
 			push('/i');
 		},
 		onError: (error) => {
