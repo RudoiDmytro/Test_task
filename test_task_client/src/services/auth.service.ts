@@ -28,7 +28,7 @@ export const authService = {
 	},
 
 	async getProfile() {
-    	const response = await axiosWithAuth.get<IUser>('/auth/profile');
+    	const response = await axiosWithAuth.get<IUser>('/user/profile');
     	return response.data;
   	},
 

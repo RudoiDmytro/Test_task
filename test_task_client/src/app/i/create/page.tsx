@@ -17,7 +17,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDes
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
+const MAX_FILE_SIZE = 1024 * 1024 * 5;
 
 const createRecipeSchema = z.object({
     name: z.string().min(3, 'Name must be at least 3 characters.'),
@@ -25,14 +25,7 @@ const createRecipeSchema = z.object({
     cuisine: z.string().optional(),
     ingredients: z.string().min(3, 'Please list at least one ingredient.'),
     cookingInstructions: z.string().min(10, 'Instructions must be at least 10 characters.'),
-    image: z
-        .any()
-        .optional()
-        .refine((files: FileList | undefined) => !files || files.length <= 1, 'Only one image is allowed.')
-        .refine(
-            (files: FileList | undefined) => !files || files.length === 0 || files?.[0]?.size <= MAX_FILE_SIZE,
-            `Max file size is 5MB.`
-        ),
+    image: z.instanceof(FileList).optional()
 });
 
 type CreateRecipeFormValues = z.infer<typeof createRecipeSchema>;
@@ -68,11 +61,11 @@ export default function CreateRecipePage() {
                 .map(item => item.trim())
                 .filter(Boolean);
             ingredientsArray.forEach(ingredient => {
-                formData.append('ingredients[]', ingredient); 
+                formData.append('ingredients[]', ingredient);
             });
 
             if (values.image && values.image.length > 0) {
-                formData.append('image', values.image[0]);
+                formData.append('file', values.image[0]);
             }
 
             return recipeService.create(formData);

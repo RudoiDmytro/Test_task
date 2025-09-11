@@ -4,7 +4,7 @@ import { Auth } from 'src/auth/decorators/auth.decorator'
 import { Req } from '@nestjs/common'
 import { Request } from 'express'
 
-@Controller('user/profile')
+@Controller('user')
 export class UserController {
 	constructor(private readonly userService: UserService) {}
 

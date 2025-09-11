@@ -23,11 +23,28 @@ export const recipeService = {
 
   async create(data: FormData) { 
     const response = await axiosWithAuth.post('/recipes', data);
+    console.log('Create response data:', response.data);
+    if (data.get('file')) { 
+      await axiosWithAuth.post(`/recipes/${response.data.id}/upload-image`, data, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+    }
     return response.data;
   },
   
   async update(id: number, data: any) {
+    console.log('Update response data:', data.get('file'));
     const response = await axiosWithAuth.patch<Recipe>(`/recipes/${id}`, data);
+    if (data.get('file')) { 
+      await axiosWithAuth.post(`/recipes/${id}/upload-image`, data, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+    }
+    return response.data;
+  },
+
+  async delete(id: number) {
+    const response = await axiosWithAuth.delete(`/recipes/${id}`);
     return response.data;
   },
 

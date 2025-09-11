@@ -45,11 +45,6 @@ export class RecipesService {
 			where.OR = [
 				{ name: { contains: searchTerm, mode: 'insensitive' } },
 				{ cuisine: { contains: searchTerm, mode: 'insensitive' } }
-				// This checks if any string in the array contains the search term.
-				// This part requires a raw query for partial matching inside an array.
-				// For simplicity, let's stick to name and cuisine for the Prisma-only approach.
-				// To search ingredients effectively, the raw query from our previous discussion is best.
-				// For now, let's keep it simple:
 			]
 		} else {
 			// Fallback to original filtering if 'q' is not used

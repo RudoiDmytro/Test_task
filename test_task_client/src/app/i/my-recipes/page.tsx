@@ -6,8 +6,9 @@ import RecipeCard from '@/components/RecipeCard';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
-import { Pencil, PlusCircle } from 'lucide-react';
+import { Pencil, PlusCircle, Trash2 } from 'lucide-react';
 import { DASHBOARD_PAGES } from '@/config/pages-url.config';
+import { DeleteRecipeDialog } from '@/components/DeleteRecipeDialog';
 
 export default function MyRecipesPage() {
     const { data: recipes, isLoading } = useQuery({
@@ -37,14 +38,19 @@ export default function MyRecipesPage() {
                         recipes.map((recipe) => (
                             <div key={recipe.id} className="flex flex-col gap-2">
                                 <RecipeCard recipe={recipe} />
-                                <Button asChild variant="secondary" size="sm">
-                                    <Link href={`${DASHBOARD_PAGES.RECIPES_EDIT}/${recipe.id}`}>
-                                        <Pencil className="mr-2 h-4 w-4" />
-                                        Edit
-                                    </Link>
-                                </Button>
+                                <div className="flex gap-2">
+                                    <Button asChild variant="secondary" size="sm" className="flex-1">
+                                        <Link href={`${DASHBOARD_PAGES.RECIPES_EDIT}/${recipe.id}`}>
+                                            <Pencil className="mr-2 h-4 w-4" /> Edit
+                                        </Link>
+                                    </Button>
+                                    <DeleteRecipeDialog recipeId={recipe.id}>
+                                        <Button variant="destructive" size="sm">
+                                            <Trash2 className="h-4 w-4" />
+                                        </Button>
+                                    </DeleteRecipeDialog>
+                                </div>
                             </div>
-
                         ))
                     ) : (
                         <p className="col-span-full text-center text-muted-foreground pt-10">
